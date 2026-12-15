@@ -1,0 +1,6 @@
+onlyBuiltDependencies:
+  - esbuild
+# 测试阶段需要直接 import @deepseek-ai/dsh-llm 等宿主包，
+# 它们自己的传递依赖在 pnpm 严格布局下不可见，这里统一提升到根 node_modules。
+publicHoistPattern:
+  - "*"

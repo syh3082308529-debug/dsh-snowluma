@@ -1,0 +1,82 @@
+# dsh-snowluma bundle patch
+#
+# 当本包出现在 profile 的 `dsh.profile.bundles` 里时，dsh 启动会自动应用此 patch，
+# 把插件挂进插件树。用户的个性化配置建议写在 profile 的 cordis.patch.yml 里，
+# 用同一个 id 覆盖：
+#
+#   - id: dsh-snowluma
+#     config:
+#       url: ws://127.0.0.1:3001
+#       accessToken: '你的 OneBot access token'
+#
+# 叠加顺序：dsh-base → 本 bundle patch → profile cordis.patch.yml → --patch
+
+- insert:
+    - id: dsh-snowluma
+      name: dsh-snowluma
+      config:
+        # forward：插件连 SnowLuma 的 networks.wsServers（默认 3001）
+        mode: forward
+        url: ws://127.0.0.1:3001
+        # reverse：SnowLuma 连插件时改这里
+        host: 127.0.0.1
+        port: 6700
+        path: /onebot/v11/ws
+        # 留空则读环境变量 SNOWLUMA_ACCESS_TOKEN / ONEBOT_ACCESS_TOKEN
+        accessToken: ''
+        # 群聊必须 @ 机器人才响应
+        requireMention: true
+        # 群聊主动接话（不 @ 也可能回）；想安静就设 false
+        proactiveEnabled: false
+        proactiveChance: 0.35
+        proactiveCooldownMs: 60000
+        proactiveMinChars: 2
+        proactiveKeywords: []
+        # 私聊/群聊互相关联：回复时带出另一侧最近的聊天记录
+        crossChatEnabled: false
+        crossChatLimit: 8
+        crossChatWindowMs: 1800000
+        crossChatCapacity: 200
+        # 图片理解：下载 QQ 图片并作为图片附件交给模型
+        visionEnabled: true
+        visionMaxImages: 2
+        visionMaxBytes: 8388608
+        # 表情包：模型写 [sticker:名字] 就发图
+        stickersEnabled: true
+        stickersMaxPerMessage: 1
+        stickersDir: ''
+        # 抓取别人发的图当表情包；[sticker:last] 回发本会话最近一张
+        grabEnabled: true
+        grabDir: ''
+        grabTtlMs: 1800000
+        # 语音：baidu(免key) / edge(微软在线) / sapi(Windows 自带) / http(OpenAI 兼容)
+        voiceEnabled: true
+        voiceProvider: baidu
+        voiceName: zh-CN-XiaoyiNeural
+        voiceMaxChars: 100
+        # QQ 空间动态：回复里写 [qzone:内容] 就发说说
+        qzoneEnabled: true
+        qzoneCooldownMs: 1800000
+        # 自发消息：随机间隔自己找好友/群说话
+        outreachEnabled: false
+        outreachMinIntervalMs: 1800000
+        outreachMaxIntervalMs: 7200000
+        outreachDailyCap: 6
+        outreachQuietStart: 1
+        outreachQuietEnd: 8
+        outreachTargetCooldownMs: 21600000
+        outreachFriends: []
+        outreachGroups: []
+        textChunkLimit: 1500
+        processingTimeoutMs: 1800000
+        sessionIdleTimeout: 1800000
+        maxQueue: 10
+        historyLimit: 10
+        commandPrefix: '/'
+        commandsEnabled: true
+        access:
+          c2cMode: open
+          c2cAllow: []
+          groupMode: open
+          groupAllow: []
+        debug: false
